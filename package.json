@@ -1,0 +1,12 @@
+{
+  "name": "playground-ts-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "node server.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

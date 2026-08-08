@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playground — System Screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0D12; --surface:#12151D; --surface-2:#191D28; --surface-3:#222736; --line:#262B39;
+    --text:#EDEFF5; --text-dim:#8B92A7; --text-faint:#565D72;
+    --accent:#6C5CE7; --accent-soft:#6C5CE733;
+    --win:#00D9A3; --win-soft:#00D9A322;
+    --loss:#FF4757; --loss-soft:#FF475722;
+    --warn:#FFC53D; --warn-soft:#FFC53D22;
+    --gold:#FFC53D; --diamond:#A78BFA;
+    --font-display:'Space Grotesk',sans-serif; --font-body:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:#05060A; font-family:var(--font-body); color:var(--text); display:flex; align-items:flex-start; justify-content:center; min-height:100vh; padding:40px 16px;}
+  .rig{display:flex; gap:28px; flex-wrap:wrap; justify-content:center; align-items:flex-start;}
+  .phone{width:390px; height:844px; background:var(--bg); border-radius:44px; border:10px solid #000; box-shadow:0 30px 80px -20px #000, 0 0 0 1px #1a1d26; overflow:hidden; position:relative; display:flex; flex-direction:column;}
+  .notch{position:absolute; top:10px; left:50%; transform:translateX(-50%); width:110px; height:26px; background:#000; border-radius:16px; z-index:50;}
+  .statusbar{height:48px; flex:none; display:flex; align-items:flex-end; justify-content:space-between; padding:0 24px 6px; font-family:var(--font-mono); font-size:13px; font-weight:600;}
+  .screen-label{text-align:center; font-family:var(--font-mono); font-size:11px; color:#4A5069; margin-top:10px; letter-spacing:.06em; text-transform:uppercase;}
+  .content{flex:1; overflow-y:auto; overflow-x:hidden; scrollbar-width:none; display:flex; flex-direction:column;}
+  .content::-webkit-scrollbar{display:none;}
+  .col{display:flex; flex-direction:column; align-items:center;}
+  .caption{text-align:center; font-family:var(--font-mono); font-size:11px; color:#6b7285; max-width:390px; margin-top:12px; line-height:1.5;}
+
+  .topbar{padding:6px 20px 12px; display:flex; align-items:center; justify-content:space-between;}
+  .icon-btn{width:36px; height:36px; border-radius:12px; background:var(--surface-2); display:flex; align-items:center; justify-content:center; color:var(--text-dim); font-size:16px; border:1px solid var(--line);}
+  .brand{font-family:var(--font-display); font-weight:700; font-size:17px;}
+  .tb-title{font-weight:700; font-size:14px;}
+  .initials{border-radius:50%; background:var(--surface-3); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; flex:none;}
+
+  .btn{font-family:var(--font-body); font-weight:700; font-size:14px; border:none; cursor:pointer; border-radius:14px; padding:14px 18px; display:flex; align-items:center; justify-content:center; gap:8px;}
+  .btn-primary{background:var(--accent); color:#fff;}
+  .btn-ghost{background:var(--surface-2); color:var(--text); border:1px solid var(--line);}
+  .btn-sm{padding:8px 13px; font-size:11.5px; border-radius:10px;}
+
+  /* ---- NOTIFICATIONS ---- */
+  .notif-tabs{display:flex; gap:8px; padding:2px 20px 12px; overflow-x:auto;}
+  .notif-tab{flex:none; padding:7px 14px; border-radius:20px; font-size:11.5px; font-weight:700; background:var(--surface-2); color:var(--text-dim); border:1px solid var(--line);}
+  .notif-tab.active{background:var(--text); color:#0B0D12;}
+  .notif-group-label{padding:14px 20px 8px; font-size:11px; font-weight:700; color:var(--text-dim); letter-spacing:.03em;}
+  .notif-row{display:flex; align-items:center; gap:12px; padding:11px 20px;}
+  .notif-row.unread{background:linear-gradient(90deg,var(--accent-soft),transparent);}
+  .n-icon{width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:16px; flex:none;}
+  .n-text{font-size:12.5px; line-height:1.4;}
+  .n-text b{font-weight:700;}
+  .n-time{font-size:10px; color:var(--text-faint); margin-top:3px;}
+  .n-dot{width:7px; height:7px; border-radius:50%; background:var(--accent); flex:none;}
+
+  /* ---- SETTINGS ---- */
+  .settings-profile{display:flex; align-items:center; gap:12px; margin:4px 20px 18px; padding:13px; background:var(--surface); border:1px solid var(--line); border-radius:16px;}
+  .sp-name{font-size:13.5px; font-weight:700;}
+  .sp-sub{font-size:11px; color:var(--text-dim); margin-top:2px;}
+  .settings-group-label{padding:6px 20px 8px; font-size:11px; font-weight:700; color:var(--text-dim); letter-spacing:.03em;}
+  .settings-block{margin:0 20px 16px; background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden;}
+  .settings-row{display:flex; align-items:center; gap:12px; padding:13px 15px; border-bottom:1px solid var(--line); font-size:13px;}
+  .settings-row:last-child{border-bottom:none;}
+  .settings-row .si{font-size:15px; width:22px; text-align:center; color:var(--text-dim);}
+  .settings-row .chev{margin-left:auto; color:var(--text-faint);}
+  .settings-row.danger{color:var(--loss);}
+  .settings-row.danger .si{color:var(--loss);}
+
+  /* ---- EMPTY STATES ---- */
+  .empty-wrap{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:30px;}
+  .empty-icon{width:88px; height:88px; border-radius:26px; background:var(--surface); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:34px; margin-bottom:20px;}
+  .empty-title{font-family:var(--font-display); font-size:17px; font-weight:700;}
+  .empty-sub{font-size:12.5px; color:var(--text-dim); margin-top:8px; line-height:1.55; max-width:260px;}
+  .empty-actions{display:flex; flex-direction:column; gap:9px; width:100%; margin-top:24px; max-width:260px;}
+
+  .elig-track{margin:22px 20px 0; padding:14px; background:var(--surface); border:1px solid var(--line); border-radius:16px; width:calc(100% - 40px); max-width:260px;}
+  .elig-bar-bg{height:8px; background:var(--surface-2); border-radius:8px; overflow:hidden;}
+  .elig-bar-fill{height:100%; background:linear-gradient(90deg,var(--accent),#8B7CF6); border-radius:8px;}
+  .elig-label{font-size:10.5px; color:var(--text-dim); margin-top:8px; font-family:var(--font-mono); text-align:center;}
+
+  /* ---- ERROR / OFFLINE ---- */
+  .error-wrap{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:30px;}
+  .error-icon{width:80px; height:80px; border-radius:50%; background:var(--loss-soft); display:flex; align-items:center; justify-content:center; font-size:32px; margin-bottom:18px;}
+  .banner-offline{position:absolute; top:58px; left:0; right:0; background:var(--warn-soft); border-top:1px solid #FFC53D44; border-bottom:1px solid #FFC53D44; padding:8px 20px; font-size:11px; color:#F0D48A; text-align:center; font-weight:600; z-index:40;}
+</style>
+</head>
+<body>
+<div class="rig">
+
+  <!-- 01 NOTIFICATIONS -->
+  <div class="col">
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="statusbar"><span>9:41</span><span>●●●●  📶  🔋</span></div>
+    <div class="screen-label">Notifications</div>
+    <div class="content">
+      <div class="topbar"><div class="brand" style="font-size:17px;">Notifications</div><div class="icon-btn">⚙</div></div>
+      <div class="notif-tabs">
+        <div class="notif-tab active">All</div>
+        <div class="notif-tab">Challenges</div>
+        <div class="notif-tab">Messages</div>
+        <div class="notif-tab">Communities</div>
+      </div>
+
+      <div class="notif-group-label">NEW</div>
+      <div class="notif-row unread">
+        <div class="n-icon" style="background:var(--accent-soft); color:var(--accent);">⚔</div>
+        <div style="flex:1;"><div class="n-text"><b>Tunde_K</b> challenged you to EA FC 26</div><div class="n-time">4 min ago</div></div>
+        <div class="n-dot"></div>
+      </div>
+      <div class="notif-row unread">
+        <div class="n-icon" style="background:var(--win-soft); color:var(--win);">🏆</div>
+        <div style="flex:1;"><div class="n-text">You <b>rank up!</b> Platinum → Diamond in EA FC 26</div><div class="n-time">1 hr ago</div></div>
+        <div class="n-dot"></div>
+      </div>
+
+      <div class="notif-group-label">TODAY</div>
+      <div class="notif-row">
+        <div class="n-icon" style="background:var(--surface-2); color:var(--text-dim);">💬</div>
+        <div style="flex:1;"><div class="n-text"><b>JideBaller</b> sent you a message</div><div class="n-time">3 hr ago</div></div>
+      </div>
+      <div class="notif-row">
+        <div class="n-icon" style="background:var(--surface-2); color:var(--text-dim);">📈</div>
+        <div style="flex:1;"><div class="n-text">You moved up 18 spots on the EA FC 26 leaderboard</div><div class="n-time">5 hr ago</div></div>
+      </div>
+      <div class="notif-row">
+        <div class="n-icon" style="background:var(--surface-2); color:var(--text-dim);">🏫</div>
+        <div style="flex:1;"><div class="n-text"><b>UNILAG Gamers</b> — bracket for Weekend Cup is live</div><div class="n-time">6 hr ago</div></div>
+      </div>
+
+      <div class="notif-group-label">EARLIER</div>
+      <div class="notif-row">
+        <div class="n-icon" style="background:var(--surface-2); color:var(--text-dim);">👥</div>
+        <div style="flex:1;"><div class="n-text"><b>Naija_King</b> accepted your friend request</div><div class="n-time">Yesterday</div></div>
+      </div>
+      <div class="notif-row">
+        <div class="n-icon" style="background:var(--surface-2); color:var(--text-dim);">🎖</div>
+        <div style="flex:1;"><div class="n-text">Achievement unlocked: <b>7-Win Streak</b></div><div class="n-time">2 days ago</div></div>
+      </div>
+      <div style="height:16px;"></div>
+    </div>
+  </div>
+  <div class="caption">01 — Notifications<br>Grouped by time, filterable by category, unread state</div>
+  </div>
+
+  <!-- 02 SETTINGS -->
+  <div class="col">
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="statusbar"><span>9:41</span><span>●●●●  📶  🔋</span></div>
+    <div class="screen-label">Settings</div>
+    <div class="content">
+      <div class="topbar"><div class="icon-btn">←</div><div class="tb-title">Settings</div><div style="width:36px;"></div></div>
+
+      <div class="settings-profile">
+        <div class="initials" style="width:46px; height:46px; font-size:15px;">YU</div>
+        <div><div class="sp-name">You_Underscore</div><div class="sp-sub">@you_ug · Diamond · EA FC 26</div></div>
+      </div>
+
+      <div class="settings-group-label">ACCOUNT</div>
+      <div class="settings-block">
+        <div class="settings-row"><span class="si">👤</span>Edit Profile<span class="chev">›</span></div>
+        <div class="settings-row"><span class="si">🔗</span>Connected Accounts<span class="chev">›</span></div>
+        <div class="settings-row"><span class="si">🔒</span>Privacy<span class="chev">›</span></div>
+        <div class="settings-row"><span class="si">🛡</span>Trust &amp; Safety<span class="chev">›</span></div>
+      </div>
+
+      <div class="settings-group-label">PREFERENCES</div>
+      <div class="settings-block">
+        <div class="settings-row"><span class="si">🔔</span>Notifications<span class="chev">›</span></div>
+        <div class="settings-row"><span class="si">🌙</span>Appearance<span class="chev">›</span></div>
+        <div class="settings-row"><span class="si">🌐</span>Language<span class="chev">›</span></div>
+      </div>
+
+      <div class="settings-group-label">SUPPORT</div>
+      <div class="settings-block">
+        <div class="settings-row"><span class="si">❓</span>Help Center<span class="chev">›</span></div>
+        <div class="settings-row"><span class="si">📄</span>Terms &amp; Privacy Policy<span class="chev">›</span></div>
+        <div class="settings-row"><span class="si">📣</span>Report a Problem<span class="chev">›</span></div>
+      </div>
+
+      <div class="settings-block">
+        <div class="settings-row danger"><span class="si">🚪</span>Log Out</div>
+      </div>
+      <div style="text-align:center; font-size:10px; color:var(--text-faint); font-family:var(--font-mono); padding-bottom:16px;">Playground v1.0.0</div>
+    </div>
+  </div>
+  <div class="caption">02 — Settings<br>Account / Preferences / Support grouping</div>
+  </div>
+
+  <!-- 03 EMPTY STATE: NO FRIENDS YET -->
+  <div class="col">
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="statusbar"><span>9:41</span><span>●●●●  📶  🔋</span></div>
+    <div class="screen-label">Empty · Friends</div>
+    <div class="content">
+      <div class="topbar"><div class="brand" style="font-size:17px;">Friends</div><div class="icon-btn">＋</div></div>
+      <div class="empty-wrap">
+        <div class="empty-icon">👥</div>
+        <div class="empty-title">No opponents yet</div>
+        <div class="empty-sub">Add a few players to start building your rivalry history — or jump straight into Discover to find people in your games.</div>
+        <div class="empty-actions">
+          <button class="btn btn-primary" style="width:100%;">Find Players to Challenge</button>
+          <button class="btn btn-ghost" style="width:100%;">Invite Friends</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="caption">03 — Empty State · No Friends<br>Action-oriented, points straight to Discover</div>
+  </div>
+
+  <!-- 04 EMPTY STATE: NOT YET RANKED -->
+  <div class="col">
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="statusbar"><span>9:41</span><span>●●●●  📶  🔋</span></div>
+    <div class="screen-label">Empty · Leaderboard</div>
+    <div class="content">
+      <div class="topbar"><div class="icon-btn">←</div><div class="tb-title">Clash Royale Leaderboard</div><div style="width:36px;"></div></div>
+      <div class="empty-wrap" style="padding-top:10px;">
+        <div class="empty-icon">🏆</div>
+        <div class="empty-title">Not ranked yet</div>
+        <div class="empty-sub">Play 10 confirmed matches in Clash Royale to appear on this leaderboard — that's the minimum needed for a fair placement.</div>
+
+        <div class="elig-track">
+          <div class="elig-bar-bg"><div class="elig-bar-fill" style="width:40%;"></div></div>
+          <div class="elig-label">4 / 10 matches played</div>
+        </div>
+
+        <div class="empty-actions">
+          <button class="btn btn-primary" style="width:100%;">Send a Challenge</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="caption">04 — Empty State · Not Yet Ranked<br>Ties directly to the 10-match eligibility rule from the PRD</div>
+  </div>
+
+  <!-- 05 ERROR / OFFLINE STATE -->
+  <div class="col">
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="statusbar"><span>9:41</span><span>📶  🔋</span></div>
+    <div class="banner-offline">⚠ No connection · Showing cached data</div>
+    <div class="content">
+      <div class="topbar" style="margin-top:26px;"><div class="icon-btn">←</div><div class="tb-title">Match Room</div><div style="width:36px;"></div></div>
+      <div class="error-wrap">
+        <div class="error-icon">📡</div>
+        <div class="empty-title">Couldn't submit your result</div>
+        <div class="empty-sub">You're offline right now. We've saved your result and screenshot — it'll send automatically as soon as you're back online.</div>
+        <div class="empty-actions">
+          <button class="btn btn-primary" style="width:100%;">Try Again</button>
+          <button class="btn btn-ghost" style="width:100%;">Keep Waiting</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="caption">05 — Error / Offline State<br>Queues the action instead of losing it — no dead end</div>
+  </div>
+
+</div>
+</body>
+</html>
