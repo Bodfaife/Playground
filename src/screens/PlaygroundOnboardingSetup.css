@@ -1,0 +1,601 @@
+:root {
+  --bg: #0b0d12;
+  --surface: #12151d;
+  --surface-2: #191d28;
+  --surface-3: #222736;
+  --line: #262b39;
+  --text: #edeff5;
+  --text-dim: #8b92a7;
+  --text-faint: #565d72;
+  --accent: #6c5ce7;
+  --accent-soft: #6c5ce733;
+  --win: #00d9a3;
+  --loss: #ff4757;
+  --bronze: #cd7f32;
+  --silver: #9aa5b1;
+  --gold: #ffc53d;
+  --plat: #7fe7e0;
+  --diamond: #a78bfa;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+.playground-onboarding-shell * {
+  box-sizing: border-box;
+}
+
+.playground-onboarding-shell {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px 16px;
+  background: #05060a;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+.playground-onboarding-shell .rig {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.playground-onboarding-shell .col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.playground-onboarding-shell .phone {
+  width: 390px;
+  height: 844px;
+  background: var(--bg);
+  border-radius: 44px;
+  border: 10px solid #000;
+  box-shadow: 0 30px 80px -20px #000, 0 0 0 1px #1a1d26;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.playground-onboarding-shell .notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 26px;
+  background: #000;
+  border-radius: 16px;
+  z-index: 50;
+}
+
+.playground-onboarding-shell .statusbar {
+  height: 48px;
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 24px 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.playground-onboarding-shell .screen-label {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #4a5069;
+  margin-top: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.playground-onboarding-shell .content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.playground-onboarding-shell .content::-webkit-scrollbar {
+  display: none;
+}
+
+.playground-onboarding-shell .caption {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #6b7285;
+  max-width: 390px;
+  margin-top: 12px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.playground-onboarding-shell .progress {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  padding: 16px 0 4px;
+}
+
+.playground-onboarding-shell .dot {
+  width: 22px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.playground-onboarding-shell .dot.on {
+  background: var(--accent);
+}
+
+.playground-onboarding-shell .btn {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  border-radius: 14px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.playground-onboarding-shell .btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.playground-onboarding-shell .btn-ghost {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.playground-onboarding-shell .btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.playground-onboarding-shell .btn-disabled {
+  background: var(--surface-2);
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+
+.playground-onboarding-shell .btn-sm {
+  padding: 9px 14px;
+  font-size: 12px;
+  border-radius: 10px;
+}
+
+.playground-onboarding-shell .welcome-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 28px 32px;
+}
+
+.playground-onboarding-shell .welcome-top {
+  text-align: center;
+  margin-top: 60px;
+}
+
+.playground-onboarding-shell .logo-badge {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 22px;
+  border-radius: 22px;
+  background: linear-gradient(150deg, #8b7cf6, var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  box-shadow: 0 16px 34px -10px #6c5ce788;
+}
+
+.playground-onboarding-shell .welcome-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.playground-onboarding-shell .welcome-sub {
+  font-size: 13.5px;
+  color: var(--text-dim);
+  margin-top: 10px;
+  line-height: 1.5;
+  max-width: 270px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.playground-onboarding-shell .welcome-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.playground-onboarding-shell .legal {
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--text-faint);
+  margin-top: 14px;
+  line-height: 1.5;
+}
+
+.playground-onboarding-shell .form-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 24px 24px;
+}
+
+.playground-onboarding-shell .step-head {
+  margin: 10px 0 24px;
+}
+
+.playground-onboarding-shell .step-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.playground-onboarding-shell .step-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.playground-onboarding-shell .step-sub {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.playground-onboarding-shell .field-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-dim);
+  margin: 16px 0 7px;
+}
+
+.playground-onboarding-shell .field {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 14px 15px;
+  font-size: 13.5px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.playground-onboarding-shell .field::placeholder {
+  color: var(--text-faint);
+}
+
+.playground-onboarding-shell .divider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.playground-onboarding-shell .divider-row .ln {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.playground-onboarding-shell .divider-row span {
+  font-size: 11px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+}
+
+.playground-onboarding-shell .social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+  color: var(--text);
+}
+
+.playground-onboarding-shell .bottom-actions {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.playground-onboarding-shell .switch-line {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  margin-top: 14px;
+}
+
+.playground-onboarding-shell .switch-line b {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.playground-onboarding-shell .game-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 0 24px;
+}
+
+.playground-onboarding-shell .game-tile {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  position: relative;
+  color: var(--text);
+}
+
+.playground-onboarding-shell .game-tile.sel {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.playground-onboarding-shell .game-tile .gi {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--surface-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.playground-onboarding-shell .game-tile .gn {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.playground-onboarding-shell .check {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.playground-onboarding-shell .counter-pill {
+  margin: 0 24px 12px;
+  text-align: center;
+  padding: 8px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.playground-onboarding-shell .avatar-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 8px;
+}
+
+.playground-onboarding-shell .avatar-circle {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 2px dashed var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: var(--text-faint);
+  position: relative;
+}
+
+.playground-onboarding-shell .avatar-edit {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  border: 3px solid var(--bg);
+  color: #fff;
+}
+
+.playground-onboarding-shell .country-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 14px 15px;
+  color: var(--text);
+  width: 100%;
+}
+
+.playground-onboarding-shell .textarea {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 14px 15px;
+  font-size: 13px;
+  color: var(--text-dim);
+  min-height: 70px;
+  width: 100%;
+}
+
+.playground-onboarding-shell .charcount {
+  text-align: right;
+  font-size: 10.5px;
+  color: var(--text-faint);
+  margin-top: 5px;
+  font-family: var(--font-mono);
+}
+
+.playground-onboarding-shell .acct-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  margin: 0 24px 10px;
+}
+
+.playground-onboarding-shell .acct-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--surface-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex: none;
+}
+
+.playground-onboarding-shell .acct-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.playground-onboarding-shell .acct-status {
+  font-size: 10.5px;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+}
+
+.playground-onboarding-shell .status-verified {
+  color: var(--win);
+}
+
+.playground-onboarding-shell .status-manual {
+  color: var(--gold);
+}
+
+.playground-onboarding-shell .status-linked {
+  color: var(--text-dim);
+}
+
+.playground-onboarding-shell .acct-cta {
+  margin-left: auto;
+}
+
+.playground-onboarding-shell .info-note {
+  margin: 6px 24px 18px;
+  padding: 11px 13px;
+  background: var(--surface-2);
+  border-radius: 12px;
+  font-size: 11px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.playground-onboarding-shell .complete-hero {
+  text-align: center;
+  padding: 36px 28px 10px;
+}
+
+.playground-onboarding-shell .burst {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #00d9a333, transparent 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+.playground-onboarding-shell .opp-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 24px 10px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+
+.playground-onboarding-shell .opp-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--surface-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 13px;
+  flex: none;
+}
+
+.playground-onboarding-shell .opp-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.playground-onboarding-shell .opp-meta {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
