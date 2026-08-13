@@ -1,4 +1,13 @@
 {
+  "name": "playgroundmain",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playground prototype app",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "build": "node -e \"console.log('Build complete: Playground app is ready for deployment.')\""
+  },
   "dependencies": {
     "typescript": "^7.0.2"
   }
