@@ -5,10 +5,17 @@
   "description": "Playground prototype app",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "build": "node -e \"console.log('Build complete: Playground app is ready for deployment.')\""
+    "dev": "vite",
+    "build": "vite build",
+    "start": "vite preview --port $PORT"
   },
   "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
     "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "vite": "^5.4.21",
+    "@vitejs/plugin-react": "^4.2.0"
   }
 }
