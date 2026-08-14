@@ -1,41 +1,64 @@
 import React from 'react';
-import './PlaygroundOnboardingSetup.css';
-import { PhoneFrame } from './OnboardingShell';
+import './WelcomeScreen.css';
 
 export type WelcomeScreenProps = {
   onCreateAccount: () => void;
   onLogIn: () => void;
 };
 
-export function WelcomeScreen({ onCreateAccount, onLogIn }: WelcomeScreenProps): JSX.Element {
+export function WelcomeScreen({
+  onCreateAccount,
+  onLogIn,
+}: WelcomeScreenProps): JSX.Element {
   return (
-    <PhoneFrame
-      label="Welcome"
-      caption={"01 — Welcome\nFirst screen on cold open, no account yet"}
-    >
-      <div className="welcome-wrap">
-        <div className="welcome-top">
-          <div className="logo-badge">🎮</div>
-          <div className="welcome-title">
-            Play<span style={{ color: 'var(--accent)' }}>•</span>ground
+    <main className="welcome-screen">
+      <div className="welcome-content">
+        <section className="welcome-hero" aria-labelledby="welcome-title">
+          <div className="welcome-logo" aria-hidden="true">
+            <span>🎮</span>
           </div>
-          <div className="welcome-sub">
-            Find opponents, prove your skill, and build a reputation that follows you across every game.
-          </div>
-        </div>
-        <div className="welcome-btns">
-          <button type="button" className="btn btn-primary" onClick={onCreateAccount}>
+
+          <h1 id="welcome-title" className="welcome-title">
+            Play<span>•</span>ground
+          </h1>
+
+          <p className="welcome-description">
+            Find opponents, prove your skill, and build a reputation that
+            follows you across every game.
+          </p>
+        </section>
+
+        <section className="welcome-actions" aria-label="Account actions">
+          <button
+            type="button"
+            className="welcome-button welcome-button-primary"
+            onClick={onCreateAccount}
+          >
             Create Account
           </button>
-          <button type="button" className="btn btn-outline" onClick={onLogIn}>
+
+          <button
+            type="button"
+            className="welcome-button welcome-button-secondary"
+            onClick={onLogIn}
+          >
             Log In
           </button>
-          <div className="legal">
-            By continuing you agree to Playground's<br />
-            Terms of Service and Privacy Policy
-          </div>
-        </div>
+
+          <p className="welcome-legal">
+            By continuing you agree to Playground&apos;s{' '}
+            <button type="button" className="welcome-legal-link">
+              Terms of Service
+            </button>{' '}
+            and{' '}
+            <button type="button" className="welcome-legal-link">
+              Privacy Policy
+            </button>
+          </p>
+        </section>
       </div>
-    </PhoneFrame>
+    </main>
   );
 }
+
+export default WelcomeScreen;
